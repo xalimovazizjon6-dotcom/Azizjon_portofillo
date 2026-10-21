@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azizjon Xalimov — Developer | AI Enthusiast | Creative Designer</title>
+<meta name="description" content="Azizjon Xalimov — Samarqand davlat universiteti 3-kurs talabasi. Dasturlash, sun'iy intellekt, kiberxavfsizlik va kreativ dizayn.">
+<meta property="og:title" content="Azizjon Xalimov — Portfolio">
+<meta property="og:description" content="Developer | AI Enthusiast | Creative Designer">
+<meta property="og:image" content="assets/images/hero-portrait.jpg">
+<meta name="theme-color" content="#070b18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='700'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#home" data-i18n="ui.skip">Asosiy mazmunga o'tish</a>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div><div class="bg-glow g2" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#home"><span class="logo-i">&gt;_</span><b>azizjon<span>.dev</span></b></a>
+    <nav id="menu" class="menu" aria-label="Asosiy menyu">
+      <a href="#home" data-i18n="nav.home">Bosh sahifa</a>
+      <a href="#about" data-i18n="nav.about">Men haqimda</a>
+      <a href="#skills" data-i18n="nav.skills">Ko'nikmalar</a>
+      <a href="#projects" data-i18n="nav.projects">Loyihalar</a>
+      <a href="#education" data-i18n="nav.education">Ta'lim</a>
+      <a href="#services" data-i18n="nav.services">Xizmatlar</a>
+      <a href="#contact" data-i18n="nav.contact">Aloqa</a>
+    </nav>
+    <div class="nav-tools">
+      <span class="sys"><span class="dot"></span><span data-i18n="ui.online">SYSTEM ONLINE</span></span>
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><i data-icon="globe"></i><span id="langCur">UZ</span><i data-icon="chev"></i></button>
+        <ul class="lang-menu" id="langMenu">
+          <li><button data-lang="uz"><b>UZ</b> O'zbekcha</button></li>
+          <li><button data-lang="en"><b>EN</b> English</button></li>
+          <li><button data-lang="ru"><b>RU</b> Русский</button></li>
+        </ul>
+      </div>
+      <button class="icon-btn" id="theme" aria-label="Rejimni almashtirish" data-i18n-aria="ui.theme"><i data-icon="sun"></i><i data-icon="moon"></i></button>
+      <a class="btn primary nav-cta" href="#contact"><span data-i18n="ui.talk">Bog'lanish</span><i data-icon="arrow"></i></a>
+      <button class="icon-btn burger" id="burger" aria-label="Menyu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero wrap">
+  <div class="hero-text">
+    <p class="chip"><span class="dot"></span><span data-i18n="hero.badge">3-kurs talabasi</span> · SamDU</p>
+    <h1><span class="h-small" data-i18n="hero.hello">Salom, men</span><br><span class="grad" data-i18n="hero.name">Azizjon Xalimov.</span></h1>
+    <p class="role"><span class="prompt">&gt;</span> <span id="typed" aria-live="off"></span><span class="caret"></span></p>
+    <p class="lead" data-i18n="hero.desc"></p>
+    <div class="cta">
+      <a class="btn primary" href="#projects" data-i18n="hero.cta1">Loyihalarimni ko'rish</a>
+      <a class="btn ghost" href="#contact" data-i18n="hero.cta2">Men bilan bog'lanish</a>
+    </div>
+    <div class="hero-social">
+      <a class="icon-btn" data-social="telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram" href="https://t.me/KXalimov_Azizjon"><i data-icon="telegram"></i></a>
+      <a class="icon-btn" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" href="https://www.instagram.com/xalimovazizjon31/"><i data-icon="instagram"></i></a>
+      <a class="icon-btn" data-social="email" aria-label="Email" href="mailto:xalimovazizjon6@gmail.com"><i data-icon="mail"></i></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <figure class="portrait float" id="portrait">
+      <img src="assets/images/hero-portrait.jpg" width="900" height="1350" alt="Azizjon Xalimov — portret, dasturchi ish joyida" fetchpriority="high">
+    </figure>
+    <div class="code-chip c1"><code>&lt;/&gt; build()</code></div>
+    <div class="code-chip c2"><code>ai.create()</code></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="tick"></div></div>
+
+<section id="terminal" class="wrap term-sec reveal">
+  <div class="term" id="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>azizjon@portfolio:~</span><kbd>CTRL + K</kbd></div>
+    <div class="term-body" id="termOut" aria-live="polite"></div>
+    <label class="term-in"><span>$</span><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal" placeholder="help"></label>
+  </div>
+  <div class="stats">
+    <div><b>06</b><span data-i18n="stats.a"></span></div>
+    <div><b>09</b><span data-i18n="stats.b"></span></div>
+    <div><b>03</b><span data-i18n="stats.c"></span></div>
+    <div><b>&infin;</b><span data-i18n="stats.d"></span></div>
+  </div>
+</section>
+
+<section id="about" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="about.kicker"></span><h2 data-i18n="about.title"></h2></header>
+  <div class="about-grid">
+    <figure class="frame" id="aboutFrame">
+      <button class="frame-btn" id="zoomAbout" aria-label="Rasmni kattalashtirish">
+        <img src="assets/images/about-workspace.jpg" width="1000" height="1000" alt="Azizjon Xalimov dasturchi ish joyida, ko'k yoritilgan xonada" loading="lazy">
+        <span class="zoom-hint"><i data-icon="zoom"></i></span>
+      </button>
+    </figure>
+    <div>
+      <p class="about-lead" data-i18n="about.p1"></p>
+      <p class="about-text" data-i18n="about.p2"></p>
+      <dl class="facts" id="aboutFacts"></dl>
+      <div class="cards4" id="aboutCards"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="skills.kicker"></span><h2 data-i18n="skills.title"></h2></header>
+  <div class="grid3" id="skillsGrid"></div>
+</section>
+
+<section id="projects" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="projects.kicker"></span><h2 data-i18n="projects.title"></h2></header>
+  <p class="muted" data-i18n="projects.note"></p>
+  <div class="grid3" id="projectsGrid"></div>
+</section>
+
+<section id="education" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="education.kicker"></span><h2 data-i18n="education.title"></h2></header>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<section id="services" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="services.kicker"></span><h2 data-i18n="services.title"></h2></header>
+  <div class="grid3" id="servicesGrid"></div>
+</section>
+
+<section id="stack" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="tech.kicker"></span><h2 data-i18n="tech.title"></h2></header>
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="stack-grid" id="stackGrid"></div>
+</section>
+
+<section id="contact" class="sec wrap reveal">
+  <header class="sec-h"><span class="kicker" data-i18n="contact.kicker"></span><h2 data-i18n="contact.title"></h2></header>
+  <p class="muted" data-i18n="contact.lead"></p>
+  <div class="contact-grid">
+    <div class="contact-cards">
+      <a class="c-card" data-social="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/KXalimov_Azizjon"><i data-icon="telegram"></i><div><small data-i18n="contact.telegram"></small><strong data-cfg="telegram.display"></strong></div></a>
+      <a class="c-card" data-social="instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/xalimovazizjon31/"><i data-icon="instagram"></i><div><small data-i18n="contact.instagram"></small><strong data-cfg="instagram.display"></strong></div></a>
+      <a class="c-card" data-social="phone" href="tel:+998942661379"><i data-icon="phone"></i><div><small data-i18n="contact.phone"></small><strong data-cfg="phone.display"></strong></div></a>
+      <a class="c-card" data-social="email" href="mailto:xalimovazizjon6@gmail.com"><i data-icon="mail"></i><div><small data-i18n="contact.email"></small><strong data-cfg="email.display"></strong></div></a>
+      <div class="c-card static"><i data-icon="pin"></i><div><small data-i18n="contact.address"></small><strong data-cfg="address"></strong></div></div>
+      <div class="copy-row">
+        <button class="btn ghost sm" data-copy="phone"><i data-icon="copy"></i> <span data-i18n="contact.copy"></span>: <span data-i18n="contact.phone"></span></button>
+        <button class="btn ghost sm" data-copy="email"><i data-icon="copy"></i> <span data-i18n="contact.copy"></span>: Email</button>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <h3 data-i18n="contact.form"></h3>
+      <label><span data-i18n="contact.name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="contact.mail"></span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="contact.msg"></span><textarea name="msg" rows="5" required></textarea></label>
+      <button class="btn primary" type="submit" data-i18n="contact.send"></button>
+      <p class="muted sm" data-i18n="contact.formNote"></p>
+      <p class="status" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-cta">
+      <div><span class="kicker">// <span data-i18n="footer.ctaK"></span></span><h3 data-i18n="footer.cta"></h3></div>
+      <a class="btn primary" href="#contact"><span data-i18n="hero.cta2"></span><i data-icon="arrow"></i></a>
+    </div>
+    <div class="foot-grid">
+      <div class="f-brand"><a class="logo" href="#home">AZIZJON<span>.DEV</span></a><p class="muted" data-i18n="footer.tag"></p>
+        <div class="hero-social">
+          <a class="icon-btn" data-social="telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram" href="https://t.me/KXalimov_Azizjon"><i data-icon="telegram"></i></a>
+          <a class="icon-btn" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" href="https://www.instagram.com/xalimovazizjon31/"><i data-icon="instagram"></i></a>
+          <a class="icon-btn" data-social="email" aria-label="Email" href="mailto:xalimovazizjon6@gmail.com"><i data-icon="mail"></i></a>
+          <a class="icon-btn" data-social="phone" aria-label="Telefon" href="tel:+998942661379"><i data-icon="phone"></i></a>
+        </div></div>
+      <nav aria-label="Footer"><h4 data-i18n="footer.links"></h4>
+        <a href="#about"><i data-icon="user"></i><span data-i18n="nav.about"></span></a><a href="#skills"><i data-icon="code"></i><span data-i18n="nav.skills"></span></a><a href="#projects"><i data-icon="box"></i><span data-i18n="nav.projects"></span></a><a href="#education"><i data-icon="cap"></i><span data-i18n="nav.education"></span></a><a href="#services"><i data-icon="globe"></i><span data-i18n="nav.services"></span></a><a href="#contact"><i data-icon="mail"></i><span data-i18n="nav.contact"></span></a></nav>
+      <div class="f-contact"><h4 data-i18n="contact.title"></h4>
+        <a data-social="email" href="mailto:xalimovazizjon6@gmail.com"><i data-icon="mail"></i><span data-cfg="email.display"></span></a>
+        <a data-social="phone" href="tel:+998942661379"><i data-icon="phone"></i><span data-cfg="phone.display"></span></a>
+        <a data-social="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/KXalimov_Azizjon"><i data-icon="telegram"></i><span data-cfg="telegram.display"></span></a>
+        <a data-social="instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/xalimovazizjon31/"><i data-icon="instagram"></i><span data-cfg="instagram.display"></span></a>
+        <span class="f-pin"><i data-icon="pin"></i><span data-cfg="address"></span></span></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> AZIZJON.DEV</span><span data-i18n="footer.sign"></span><span class="grad" data-i18n="footer.built"></span></div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Yuqoriga"><i data-icon="up"></i></button>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="modal" hidden aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="icon-btn m-close" data-close aria-label="Yopish"><i data-icon="x"></i></button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="icon-btn m-close" data-close aria-label="Yopish"><i data-icon="x"></i></button>
+  <img id="lbImg" alt="">
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
