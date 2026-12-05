@@ -198,3 +198,26 @@ main .sec-h h2{margin-top:0}
 .cur-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(34,211,238,.1);border-color:var(--vio)}
 .cur-glow{z-index:1;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.14),transparent 65%)}
 body.cc,body.cc *{cursor:none!important}body.cc input,body.cc textarea{cursor:text!important}
+
+/* ===== v2 Polish: Live project badge, Modal close fix, Mobile navbar & email wrap, Touch cursor ===== */
+.s-Live{background:rgba(16,185,129,.16)!important;color:#34d399!important;border:1px solid rgba(16,185,129,.45)!important}
+.card-live{border-color:rgba(20,195,211,.42)!important;box-shadow:0 16px 42px rgba(20,195,211,.14)}
+.proj-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.proj-actions .btn{flex:1 1 auto;justify-content:center}
+.proj-actions .btn svg{width:15px;height:15px}
+.modal-box{padding-top:54px}
+.modal-box .m-close{top:12px;right:12px;background:var(--bg2);border:1px solid var(--bd);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.c-card>div{min-width:0}
+.c-card strong{display:block;overflow-wrap:anywhere;font-size:clamp(.84rem,3.4vw,1rem)}
+@media(max-width:620px){
+  .nav-in{width:calc(100% - 16px);height:56px;padding:0 8px 0 10px;gap:6px}
+  .logo{gap:7px;font-size:.9rem;min-width:0}
+  .logo-i{width:32px;height:32px;border-radius:10px;font-size:.8rem;flex-shrink:0}
+  .nav-tools{gap:6px;flex-shrink:0}
+  .nav-tools .icon-btn{width:36px;height:36px;border-radius:10px}
+  .lang-btn{height:36px;padding:0 8px;gap:4px;border-radius:10px;font-size:.76rem}
+}
+@media(max-width:960px),(hover:none),(pointer:coarse){
+  .cur-dot,.cur-ring,.cur-glow{display:none!important}
+  body.cc,body.cc *{cursor:auto!important}
+}

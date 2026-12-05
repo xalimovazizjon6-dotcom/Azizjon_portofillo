@@ -23,7 +23,8 @@
     film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>', file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
     check: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/>', pill: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="m9 9 6 6"/>',
     box: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-    terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>', db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>'
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>', db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    heart: '<path d="M12 21s-7-4.5-9.2-8.5A5.5 5.5 0 0 1 12 6.5a5.5 5.5 0 0 1 9.2 6C19 16.5 12 21 12 21z"/><path d="M7.5 12h2.2l1.3-2.5 2 5 1.3-2.5h2.2"/>'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (P[n] || "") + "</svg>"; }
   function icons(root) { $$("i[data-icon]", root).forEach(function (i) { i.outerHTML = svg(i.dataset.icon); }); }
@@ -56,9 +57,13 @@
     var d = window.I18N[LANG] || window.I18N.uz;
     $("#aboutCards").innerHTML = d.about.cards.map(function (c) { return '<article class="card"><div class="ico">' + svg(c.icon) + "</div><h3>" + c.t + "</h3><p>" + c.d + "</p></article>"; }).join("");
     $("#skillsGrid").innerHTML = d.skills.groups.map(function (g) { return '<article class="card"><div class="ico">' + svg(g.icon) + "</div><h3>" + g.t + '</h3><div class="tags">' + g.items.map(function (i) { return '<span class="tag">' + i + "</span>"; }).join("") + "</div></article>"; }).join("");
-    var cols = [["#3b82f6", "#8b5cf6"], ["#06b6d4", "#3b82f6"], ["#8b5cf6", "#ec4899"], ["#0ea5e9", "#6366f1"], ["#a855f7", "#3b82f6"], ["#22d3ee", "#8b5cf6"]];
+    var cols = [["#14c3d3", "#10b981"], ["#3b82f6", "#8b5cf6"], ["#06b6d4", "#3b82f6"], ["#8b5cf6", "#ec4899"], ["#0ea5e9", "#6366f1"], ["#a855f7", "#3b82f6"], ["#22d3ee", "#8b5cf6"]];
     $("#projectsGrid").innerHTML = d.projects.items.map(function (p, i) {
-      return '<article class="card"><div class="preview" style="--c1:' + cols[i][0] + ";--c2:" + cols[i][1] + '">' + svg(p.icon) + '</div><span class="status-b s-' + p.s.replace(/\s/g, "") + '">' + p.s + "</span><h3>" + p.t + "</h3><p>" + p.d + '</p><div class="tags">' + p.tech.map(function (x) { return '<span class="tag">' + x + "</span>"; }).join("") + '</div><button class="btn ghost" data-project="' + p.id + '">' + d.projects.more + "</button></article>";
+      var c = cols[i % cols.length];
+      var actions = '<div class="proj-actions">' +
+        (p.demo ? '<a class="btn primary sm" href="' + p.demo + '" target="_blank" rel="noopener noreferrer">' + (d.projects.live || "Live Demo") + svg("arrow") + "</a>" : "") +
+        '<button class="btn ghost sm" data-project="' + p.id + '">' + d.projects.more + "</button></div>";
+      return '<article class="card' + (p.demo ? ' card-live' : '') + '"><div class="preview" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' + svg(p.icon) + '</div><span class="status-b s-' + p.s.replace(/\s/g, "") + '">' + p.s + "</span><h3>" + p.t + "</h3><p>" + p.d + '</p><div class="tags">' + p.tech.map(function (x) { return '<span class="tag">' + x + "</span>"; }).join("") + "</div>" + actions + "</article>";
     }).join("");
     $("#aboutFacts").innerHTML = d.about.facts.map(function (f) { return "<div><dt>" + f.k + "</dt><dd>" + f.v + "</dd></div>"; }).join("");
     $("#timeline").innerHTML = d.education.steps.map(function (s) { return '<li><div class="card"><small>' + s.d + "</small><h3>" + s.t + "</h3></div></li>"; }).join("");
@@ -99,7 +104,8 @@
   }
   function openProject(id, from) {
     var d = window.I18N[LANG], p = d.projects.items.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-    $("#mBody").innerHTML = '<div class="preview" style="--c1:#3b82f6;--c2:#8b5cf6">' + svg(p.icon) + '</div><span class="status-b s-' + p.s.replace(/\s/g, "") + '">' + p.s + '</span><h3 id="mTitle">' + p.t + "</h3><p class=\"muted\">" + p.long + "</p><h4>// " + d.projects.stack + '</h4><div class="tags">' + p.tech.map(function (x) { return '<span class="tag">' + x + "</span>"; }).join("") + "</div>";
+    var demoBtn = p.demo ? '<div style="margin-top:18px"><a class="btn primary" href="' + p.demo + '" target="_blank" rel="noopener noreferrer">' + (d.projects.live || "Live Demo") + svg("arrow") + "</a></div>" : "";
+    $("#mBody").innerHTML = '<div class="preview" style="--c1:' + (p.demo ? "#14c3d3" : "#3b82f6") + ';--c2:' + (p.demo ? "#10b981" : "#8b5cf6") + '">' + svg(p.icon) + '</div><span class="status-b s-' + p.s.replace(/\s/g, "") + '">' + p.s + '</span><h3 id="mTitle">' + p.t + "</h3><p class=\"muted\">" + p.long + "</p><h4>// " + d.projects.stack + '</h4><div class="tags">' + p.tech.map(function (x) { return '<span class="tag">' + x + "</span>"; }).join("") + "</div>" + demoBtn;
     openOverlay($("#modal"), from);
   }
   document.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) closeOverlays(); });
