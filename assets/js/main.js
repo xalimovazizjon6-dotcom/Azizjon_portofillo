@@ -24,7 +24,8 @@
     check: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/>', pill: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="m9 9 6 6"/>',
     box: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>', db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
-    heart: '<path d="M12 21s-7-4.5-9.2-8.5A5.5 5.5 0 0 1 12 6.5a5.5 5.5 0 0 1 9.2 6C19 16.5 12 21 12 21z"/><path d="M7.5 12h2.2l1.3-2.5 2 5 1.3-2.5h2.2"/>'
+    heart: '<path d="M12 21s-7-4.5-9.2-8.5A5.5 5.5 0 0 1 12 6.5a5.5 5.5 0 0 1 9.2 6C19 16.5 12 21 12 21z"/><path d="M7.5 12h2.2l1.3-2.5 2 5 1.3-2.5h2.2"/>',
+    bag: '<path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (P[n] || "") + "</svg>"; }
   function icons(root) { $$("i[data-icon]", root).forEach(function (i) { i.outerHTML = svg(i.dataset.icon); }); }
@@ -57,7 +58,7 @@
     var d = window.I18N[LANG] || window.I18N.uz;
     $("#aboutCards").innerHTML = d.about.cards.map(function (c) { return '<article class="card"><div class="ico">' + svg(c.icon) + "</div><h3>" + c.t + "</h3><p>" + c.d + "</p></article>"; }).join("");
     $("#skillsGrid").innerHTML = d.skills.groups.map(function (g) { return '<article class="card"><div class="ico">' + svg(g.icon) + "</div><h3>" + g.t + '</h3><div class="tags">' + g.items.map(function (i) { return '<span class="tag">' + i + "</span>"; }).join("") + "</div></article>"; }).join("");
-    var cols = [["#14c3d3", "#10b981"], ["#3b82f6", "#8b5cf6"], ["#06b6d4", "#3b82f6"], ["#8b5cf6", "#ec4899"], ["#0ea5e9", "#6366f1"], ["#a855f7", "#3b82f6"], ["#22d3ee", "#8b5cf6"]];
+    var cols = [["#14c3d3", "#10b981"], ["#ec4899", "#f59e0b"], ["#3b82f6", "#8b5cf6"], ["#06b6d4", "#3b82f6"], ["#8b5cf6", "#ec4899"], ["#0ea5e9", "#6366f1"], ["#a855f7", "#3b82f6"], ["#22d3ee", "#8b5cf6"]];
     $("#projectsGrid").innerHTML = d.projects.items.map(function (p, i) {
       var c = cols[i % cols.length];
       var actions = '<div class="proj-actions">' +
